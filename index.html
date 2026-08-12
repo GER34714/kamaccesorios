@@ -1,0 +1,1991 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <title>KAM Accesorios · Elegancia femenina</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ===== RESET Y BASE ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      color: #3d2c3d;
+      line-height: 1.6;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #fce4ec 0%, #f3e5f5 50%, #fce4ec 100%);
+      background-attachment: fixed;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        radial-gradient(circle at 20% 50%, rgba(214, 138, 181, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 50%, rgba(184, 122, 168, 0.08) 0%, transparent 50%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ===== HEADER ===== */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.8rem 1.8rem;
+      margin: 1rem 0 2rem;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(20px);
+      border-radius: 24px;
+      box-shadow: 0 8px 32px rgba(180, 100, 160, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      position: sticky;
+      top: 12px;
+      z-index: 100;
+      transition: all 0.3s ease;
+    }
+
+    .header:hover {
+      box-shadow: 0 12px 40px rgba(180, 100, 160, 0.18);
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .header-brand img {
+      height: 45px;
+      width: auto;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .header h1 {
+      font-weight: 700;
+      font-size: 1.8rem;
+      background: linear-gradient(135deg, #b45f9b, #d68ab5);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+    }
+
+    .header h1 span {
+      font-weight: 300;
+      color: #b28bbd;
+      background: none;
+      -webkit-background-clip: unset;
+      background-clip: unset;
+    }
+
+    /* ===== BOTÓN CARRITO ===== */
+    .cart-btn {
+      position: relative;
+      cursor: pointer;
+      font-size: 1.4rem;
+      padding: 0.6rem 1.2rem;
+      border-radius: 40px;
+      border: 2px solid rgba(255, 255, 255, 0.8);
+      background: linear-gradient(135deg, #ff6b6b, #feca57, #48dbfb, #a29bfe);
+      background-size: 300% 300%;
+      animation: rainbowMove 4s ease infinite;
+      color: white;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 4px 15px rgba(255, 107, 107, 0.25);
+      transition: all 0.3s ease;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.15);
+    }
+
+    .cart-btn:hover {
+      transform: scale(1.05) rotate(-2deg);
+      box-shadow: 0 8px 25px rgba(255, 107, 107, 0.35);
+    }
+
+    @keyframes rainbowMove {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .cart-btn .cart-text {
+      font-size: 0.95rem;
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: linear-gradient(135deg, #ff6b6b, #feca57);
+      background-size: 200% 200%;
+      animation: rainbowMove 3s ease infinite;
+      color: white;
+      border-radius: 50%;
+      padding: 0.05rem 0.55rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border: 2px solid white;
+      box-shadow: 0 2px 10px rgba(255, 107, 107, 0.3);
+      transition: transform 0.3s ease;
+    }
+
+    /* ===== MODAL CARRITO MEJORADO ===== */
+    .cart-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.4);
+      backdrop-filter: blur(12px);
+      z-index: 9999;
+      justify-content: center;
+      align-items: center;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .cart-modal.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .cart-modal-content {
+      background: rgba(255, 248, 252, 0.97);
+      backdrop-filter: blur(20px);
+      border-radius: 32px;
+      padding: 2rem;
+      max-width: 520px;
+      width: 92%;
+      max-height: 85vh;
+      overflow-y: auto;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+      border: 1px solid rgba(255, 220, 240, 0.4);
+      animation: slideUp 0.3s ease;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .cart-modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid rgba(200, 150, 190, 0.15);
+    }
+
+    .cart-modal-header h2 {
+      font-size: 1.6rem;
+      background: linear-gradient(135deg, #ff6b6b, #feca57, #48dbfb);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-weight: 700;
+    }
+
+    .cart-close {
+      background: none;
+      border: none;
+      font-size: 2rem;
+      cursor: pointer;
+      color: #ff6b6b;
+      transition: transform 0.3s ease;
+      padding: 0 0.5rem;
+    }
+
+    .cart-close:hover {
+      transform: rotate(90deg);
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.8rem 0;
+      border-bottom: 1px solid rgba(200, 150, 190, 0.1);
+      animation: fadeIn 0.3s ease;
+    }
+
+    .cart-item:last-child {
+      border-bottom: none;
+    }
+
+    .cart-item-img {
+      width: 60px;
+      height: 60px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 2px solid rgba(200, 150, 190, 0.2);
+    }
+
+    .cart-item-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .cart-item-name {
+      font-weight: 600;
+      color: #3d263b;
+      font-size: 1rem;
+    }
+
+    .cart-item-price {
+      color: #b45f9b;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .cart-item-remove {
+      background: none;
+      border: none;
+      color: #ff6b6b;
+      cursor: pointer;
+      font-size: 1.4rem;
+      transition: transform 0.3s ease;
+      padding: 0 0.3rem;
+    }
+
+    .cart-item-remove:hover {
+      transform: scale(1.3);
+    }
+
+    .cart-total {
+      text-align: center;
+      font-weight: 700;
+      font-size: 1.3rem;
+      margin-top: 1.2rem;
+      padding-top: 1.2rem;
+      border-top: 2px solid rgba(200, 150, 190, 0.2);
+      color: #4d2e4a;
+    }
+
+    .cart-empty {
+      text-align: center;
+      color: #7a6275;
+      padding: 2rem 0;
+      font-size: 1.1rem;
+    }
+
+    .cart-empty-icon {
+      font-size: 3rem;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .cart-checkout-btn {
+      display: block;
+      width: 100%;
+      margin-top: 1rem;
+      padding: 0.9rem;
+      background: linear-gradient(135deg, #ff6b6b, #feca57, #48dbfb, #a29bfe);
+      background-size: 300% 300%;
+      animation: rainbowMove 3s ease infinite;
+      border: none;
+      border-radius: 60px;
+      color: white;
+      font-weight: 700;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1.05rem;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      box-shadow: 0 4px 20px rgba(255, 107, 107, 0.25);
+      text-shadow: 0 1px 3px rgba(0,0,0,0.15);
+    }
+
+    .cart-checkout-btn:hover {
+      transform: scale(1.03);
+    }
+
+    /* ===== HERO CON LOGO NEÓN ===== */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(10px);
+      border-radius: 40px;
+      padding: 3rem 2rem 4rem;
+      margin-bottom: 3rem;
+      box-shadow: 0 20px 50px rgba(160, 100, 150, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      min-height: 500px;
+    }
+
+    .hero-logo {
+      position: relative;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-logo img {
+      width: 180px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 24px;
+      box-shadow: 0 0 30px rgba(255, 107, 107, 0.3),
+                  0 0 60px rgba(255, 107, 107, 0.15),
+                  0 0 90px rgba(255, 107, 107, 0.08);
+      animation: neonPulse 2s ease-in-out infinite;
+      transition: transform 0.4s ease;
+      border: 3px solid rgba(255, 107, 107, 0.2);
+    }
+
+    .hero-logo img:hover {
+      transform: scale(1.05) rotate(-3deg);
+    }
+
+    @keyframes neonPulse {
+      0%, 100% {
+        box-shadow: 0 0 30px rgba(255, 107, 107, 0.3),
+                    0 0 60px rgba(255, 107, 107, 0.15),
+                    0 0 90px rgba(255, 107, 107, 0.08);
+        border-color: rgba(255, 107, 107, 0.2);
+      }
+      50% {
+        box-shadow: 0 0 40px rgba(255, 107, 107, 0.5),
+                    0 0 80px rgba(255, 107, 107, 0.25),
+                    0 0 120px rgba(255, 107, 107, 0.12);
+        border-color: rgba(255, 107, 107, 0.4);
+      }
+    }
+
+    /* Efecto de brillo adicional */
+    .hero-logo::after {
+      content: '';
+      position: absolute;
+      top: -20px;
+      left: -20px;
+      right: -20px;
+      bottom: -20px;
+      background: radial-gradient(circle at center, rgba(255, 107, 107, 0.1), transparent 70%);
+      border-radius: 50%;
+      z-index: -1;
+      animation: glowPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { transform: scale(1); opacity: 0.5; }
+      50% { transform: scale(1.1); opacity: 1; }
+    }
+
+    .hero-badge {
+      background: linear-gradient(135deg, #ff6b6b, #feca57);
+      padding: 0.5rem 2rem;
+      border-radius: 60px;
+      font-weight: 700;
+      color: white;
+      font-size: 1rem;
+      margin-bottom: 1.5rem;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      display: inline-block;
+      animation: pulse 2s ease-in-out infinite;
+      box-shadow: 0 4px 20px rgba(255, 107, 107, 0.2);
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .hero-content {
+      text-align: center;
+      max-width: 550px;
+    }
+
+    .hero-content h2 {
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: #3d263b;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-content h2 span {
+      background: linear-gradient(135deg, #ff6b6b, #feca57, #d68ab5);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-content p {
+      font-size: 1.1rem;
+      color: #544554;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ===== BOTÓN WHATSAPP ===== */
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: #25D366;
+      color: white;
+      font-weight: 600;
+      font-size: 1.1rem;
+      padding: 0.8rem 2.2rem;
+      border: none;
+      border-radius: 60px;
+      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.3);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    .btn-whatsapp:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 12px 32px rgba(37, 211, 102, 0.4);
+      background: #20b85a;
+    }
+
+    .btn-whatsapp svg {
+      width: 24px;
+      height: 24px;
+      fill: white;
+    }
+
+    .whatsapp-number {
+      display: inline-block;
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+      color: #5a4a57;
+      background: rgba(255,255,255,0.5);
+      padding: 0.2rem 1.5rem;
+      border-radius: 40px;
+      backdrop-filter: blur(4px);
+    }
+
+    /* ===== CARRUSEL DE OFERTAS ===== */
+    .oferta-section {
+      margin: 2.5rem 0;
+      padding: 2rem 0;
+    }
+
+    .carousel-container {
+      position: relative;
+      overflow: hidden;
+      border-radius: 32px;
+      box-shadow: 0 12px 40px rgba(180, 100, 160, 0.15);
+      background: rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .carousel-track {
+      display: flex;
+      transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .carousel-slide {
+      min-width: 100%;
+      padding: 2rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .carousel-slide .emoji-big {
+      font-size: 4rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .carousel-slide h3 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #3d263b;
+      margin-bottom: 0.3rem;
+    }
+
+    .carousel-slide .offer-price {
+      font-size: 2.2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #ff6b6b, #feca57);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin: 0.3rem 0;
+    }
+
+    .carousel-slide .offer-desc {
+      font-size: 1.1rem;
+      color: #5a4a57;
+      max-width: 400px;
+    }
+
+    .carousel-slide .offer-tag {
+      display: inline-block;
+      background: linear-gradient(135deg, #ff6b6b, #feca57);
+      color: white;
+      padding: 0.3rem 1.5rem;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-top: 0.5rem;
+      box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+    }
+
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      border: none;
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      font-size: 1.5rem;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      color: #4d2e4a;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .carousel-btn:hover {
+      background: rgba(255, 255, 255, 0.95);
+      transform: translateY(-50%) scale(1.1);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    }
+
+    .carousel-btn.prev {
+      left: 15px;
+    }
+
+    .carousel-btn.next {
+      right: 15px;
+    }
+
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      padding: 1rem 0 0.5rem;
+    }
+
+    .carousel-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(180, 100, 160, 0.25);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      padding: 0;
+    }
+
+    .carousel-dot.active {
+      background: linear-gradient(135deg, #d68ab5, #b87aa8);
+      transform: scale(1.2);
+      box-shadow: 0 2px 10px rgba(180, 100, 160, 0.3);
+    }
+
+    /* ===== SECCIONES ===== */
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      text-align: center;
+      margin: 2.5rem 0 1.8rem;
+      color: #3d263b;
+      scroll-margin-top: 90px;
+      position: relative;
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(90deg, #d68ab5, #b87aa8);
+      margin: 0.5rem auto 0;
+      border-radius: 8px;
+    }
+
+    /* ===== PERSONALIZA TU PULSERA ===== */
+    .personalize-section {
+      background: rgba(255, 245, 250, 0.6);
+      backdrop-filter: blur(8px);
+      border-radius: 36px;
+      padding: 2.5rem 2rem;
+      margin: 2.5rem 0;
+      border: 1px solid rgba(210, 170, 200, 0.2);
+    }
+
+    .personalize-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 1.5rem;
+    }
+
+    .personalize-options {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .personalize-options label {
+      font-weight: 600;
+      color: #3d263b;
+      font-size: 0.95rem;
+    }
+
+    .personalize-options select,
+    .personalize-options input {
+      width: 100%;
+      padding: 0.7rem 1rem;
+      border: 2px solid rgba(200, 150, 190, 0.2);
+      border-radius: 16px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.95rem;
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(4px);
+      transition: border-color 0.3s ease;
+      color: #3d263b;
+    }
+
+    .personalize-options select:focus,
+    .personalize-options input:focus {
+      outline: none;
+      border-color: #d68ab5;
+      box-shadow: 0 0 0 4px rgba(214, 138, 181, 0.15);
+    }
+
+    .personalize-options .color-options {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .personalize-options .color-options button {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 3px solid transparent;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .personalize-options .color-options button:hover {
+      transform: scale(1.1);
+    }
+
+    .personalize-options .color-options button.active {
+      border-color: #4d2e4a;
+      transform: scale(1.1);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    .personalize-preview {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.4);
+      border-radius: 24px;
+      padding: 2rem;
+      border: 2px dashed rgba(200, 150, 190, 0.2);
+      min-height: 250px;
+    }
+
+    .personalize-preview .preview-beads {
+      display: flex;
+      gap: 0.3rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 1rem 0;
+    }
+
+    .personalize-preview .preview-bead {
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.5);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .personalize-preview .preview-bead:hover {
+      transform: scale(1.2);
+    }
+
+    .personalize-preview .preview-name {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #3d263b;
+      margin-top: 0.5rem;
+    }
+
+    .personalize-preview .preview-message {
+      font-size: 0.9rem;
+      color: #5a4a57;
+      font-style: italic;
+    }
+
+    .btn-personalize-add {
+      background: linear-gradient(135deg, #ff6b6b, #feca57, #48dbfb, #a29bfe);
+      background-size: 300% 300%;
+      animation: rainbowMove 4s ease infinite;
+      border: none;
+      color: white;
+      font-weight: 700;
+      padding: 0.7rem 2rem;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1rem;
+      box-shadow: 0 4px 20px rgba(255, 107, 107, 0.25);
+      text-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      border: 2px solid rgba(255,255,255,0.3);
+      margin-top: 1rem;
+      width: 100%;
+    }
+
+    .btn-personalize-add:hover {
+      transform: scale(1.03);
+      box-shadow: 0 8px 30px rgba(255, 107, 107, 0.35);
+    }
+
+    /* ===== PRODUCTOS ===== */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      margin: 1.5rem 0 2.5rem;
+    }
+
+    .product-card {
+      background: rgba(255, 248, 252, 0.85);
+      backdrop-filter: blur(8px);
+      border-radius: 28px;
+      padding: 1.5rem 1rem 1.8rem;
+      box-shadow: 0 8px 30px rgba(140, 80, 130, 0.1);
+      border: 1px solid rgba(255, 220, 240, 0.4);
+      transition: all 0.35s ease;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .product-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 45px rgba(140, 80, 130, 0.18);
+    }
+
+    .product-card img {
+      width: 100%;
+      max-height: 190px;
+      object-fit: cover;
+      border-radius: 20px;
+      aspect-ratio: 1/1;
+      box-shadow: 0 4px 16px rgba(120, 60, 110, 0.12);
+      transition: transform 0.4s ease;
+    }
+
+    .product-card img:hover {
+      transform: scale(1.04) rotate(-2deg);
+    }
+
+    .product-card .badge-category {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      background: linear-gradient(135deg, #d68ab5, #b87aa8);
+      color: white;
+      margin-bottom: 0.3rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .product-card h3 {
+      font-weight: 600;
+      font-size: 1.15rem;
+      margin: 0.4rem 0 0.2rem;
+      color: #3d263b;
+    }
+
+    .product-card .price {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #b45f9b;
+      background: rgba(235, 200, 230, 0.3);
+      padding: 0.2rem 1.2rem;
+      border-radius: 40px;
+      display: inline-block;
+      margin: 0.2rem 0 0.3rem;
+    }
+
+    .product-card .description {
+      font-size: 0.9rem;
+      color: #5f4a5a;
+      margin: 0.2rem 0 0.8rem;
+    }
+
+    .btn-add-cart {
+      background: linear-gradient(135deg, #ff6b6b, #feca57, #48dbfb, #a29bfe);
+      background-size: 300% 300%;
+      animation: rainbowMove 4s ease infinite;
+      border: none;
+      color: white;
+      font-weight: 700;
+      padding: 0.5rem 1.8rem;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.9rem;
+      box-shadow: 0 4px 15px rgba(255, 107, 107, 0.2);
+      text-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      border: 2px solid rgba(255,255,255,0.3);
+    }
+
+    .btn-add-cart:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 25px rgba(255, 107, 107, 0.35);
+    }
+
+    /* ===== GALERÍA ===== */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 1.2rem;
+      margin: 1.5rem 0 2.5rem;
+    }
+
+    .gallery-item {
+      border-radius: 24px;
+      overflow: hidden;
+      aspect-ratio: 1/1;
+      box-shadow: 0 8px 24px rgba(140, 80, 130, 0.1);
+      transition: all 0.4s ease;
+      cursor: pointer;
+      background: rgba(255,255,255,0.3);
+    }
+
+    .gallery-item:hover {
+      transform: scale(1.04);
+      box-shadow: 0 12px 35px rgba(140, 80, 130, 0.2);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.08);
+    }
+
+    /* ===== SOBRE NOSOTROS ===== */
+    .about-section {
+      background: rgba(255, 245, 250, 0.6);
+      backdrop-filter: blur(8px);
+      border-radius: 36px;
+      padding: 2.5rem 2rem;
+      margin: 2.5rem 0;
+      border: 1px solid rgba(210, 170, 200, 0.2);
+      text-align: center;
+    }
+
+    .about-section h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #3d263b;
+      margin-bottom: 0.8rem;
+    }
+
+    .about-section p {
+      font-size: 1.05rem;
+      max-width: 600px;
+      margin: 0 auto;
+      color: #4f3b4a;
+    }
+
+    /* ===== CONTACTO ===== */
+    .contact-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: rgba(252, 236, 246, 0.6);
+      backdrop-filter: blur(8px);
+      border-radius: 36px;
+      padding: 2.5rem 2rem;
+      margin: 2.5rem 0 1.8rem;
+      border: 1px solid rgba(230, 190, 220, 0.2);
+      text-align: center;
+    }
+
+    .contact-section h2 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: #3d263b;
+      margin-bottom: 0.3rem;
+    }
+
+    .contact-section p {
+      color: #5e4a59;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      text-align: center;
+      margin-top: 3rem;
+      padding: 1.8rem;
+      background: rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(8px);
+      border-radius: 24px;
+      color: #7a6275;
+      font-size: 0.95rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+
+    .footer-logo img {
+      height: 40px;
+      width: auto;
+      border-radius: 10px;
+    }
+
+    .footer span {
+      color: #b67aa8;
+      font-weight: 600;
+    }
+
+    /* ===== MENÚ FLOTANTE ===== */
+    .floating-menu {
+      position: fixed;
+      bottom: 28px;
+      left: 28px;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .menu-toggle-btn {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, #d68ab5, #b87aa8);
+      color: white;
+      font-size: 1.6rem;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(180, 100, 160, 0.3);
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .menu-toggle-btn:hover {
+      transform: scale(1.1) rotate(90deg);
+      box-shadow: 0 8px 30px rgba(180, 100, 160, 0.4);
+    }
+
+    .menu-toggle-btn .tooltip {
+      position: absolute;
+      left: 68px;
+      background: rgba(0,0,0,0.75);
+      color: white;
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    .menu-toggle-btn:hover .tooltip {
+      opacity: 1;
+      transform: translateX(5px);
+    }
+
+    .menu-items {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      animation: slideDown 0.3s ease;
+    }
+
+    .menu-items.active {
+      display: flex;
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .menu-item {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      color: #4d2e4a;
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      border: 1px solid rgba(200, 150, 190, 0.15);
+      position: relative;
+    }
+
+    .menu-item:hover {
+      transform: scale(1.12);
+      background: linear-gradient(135deg, #d68ab5, #b87aa8);
+      color: white;
+      box-shadow: 0 8px 25px rgba(180, 100, 160, 0.25);
+    }
+
+    .menu-item .tooltip {
+      position: absolute;
+      left: 60px;
+      background: rgba(0,0,0,0.75);
+      color: white;
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    .menu-item:hover .tooltip {
+      opacity: 1;
+      transform: translateX(5px);
+    }
+
+    /* ===== WHATSAPP FLOTANTE ===== */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 998;
+    }
+
+    .whatsapp-float a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #25D366;
+      color: white;
+      box-shadow: 0 4px 25px rgba(37, 211, 102, 0.35);
+      transition: all 0.3s ease;
+      animation: floatBounce 2.5s ease-in-out infinite;
+      text-decoration: none;
+      position: relative;
+    }
+
+    .whatsapp-float a:hover {
+      transform: scale(1.1);
+      background: #20b85a;
+      box-shadow: 0 8px 35px rgba(37, 211, 102, 0.45);
+    }
+
+    @keyframes floatBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .whatsapp-float a svg {
+      width: 30px;
+      height: 30px;
+      fill: white;
+    }
+
+    .whatsapp-float a .tooltip {
+      position: absolute;
+      right: 70px;
+      background: rgba(0,0,0,0.75);
+      color: white;
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    .whatsapp-float a:hover .tooltip {
+      opacity: 1;
+      transform: translateX(-5px);
+    }
+
+    .whatsapp-float.hidden {
+      opacity: 0;
+      transform: translateY(20px);
+      pointer-events: none;
+    }
+
+    /* ===== CHISPAS ===== */
+    .sparkle-container {
+      position: fixed;
+      pointer-events: none;
+      z-index: 99999;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .sparkle {
+      position: absolute;
+      border-radius: 50%;
+      animation: sparkleAnim 0.8s ease-out forwards;
+    }
+
+    @keyframes sparkleAnim {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+    }
+
+    /* ===== TOAST ===== */
+    .toast {
+      position: fixed;
+      bottom: 100px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, #ff6b6b, #feca57, #48dbfb, #a29bfe);
+      background-size: 300% 300%;
+      animation: rainbowMove 2s ease infinite;
+      color: white;
+      padding: 0.7rem 2rem;
+      border-radius: 60px;
+      font-weight: 700;
+      font-family: 'Quicksand', sans-serif;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+      z-index: 99998;
+      border: 2px solid rgba(255,255,255,0.3);
+      transition: all 0.5s ease;
+      opacity: 0;
+      transform: translateX(-50%) translateY(20px);
+      pointer-events: none;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      max-width: 90%;
+      text-align: center;
+      font-size: 0.95rem;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .container { padding: 0 1rem; }
+      
+      .header { padding: 0.6rem 1.2rem; flex-wrap: wrap; gap: 0.5rem; }
+      .header h1 { font-size: 1.4rem; }
+      .header-brand img { height: 35px; }
+      
+      .hero { padding: 2rem 1.2rem; min-height: 350px; }
+      .hero-logo img { width: 130px; height: 130px; }
+      .hero-content h2 { font-size: 1.7rem; }
+      
+      .personalize-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+      
+      .product-grid { grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+      
+      .section-title { font-size: 1.6rem; margin: 2rem 0 1.2rem; }
+      
+      .cart-btn .cart-text { display: none; }
+      .cart-btn { padding: 0.5rem 0.9rem; font-size: 1.2rem; }
+      
+      .floating-menu { bottom: 20px; left: 20px; }
+      .menu-toggle-btn { width: 48px; height: 48px; font-size: 1.3rem; }
+      .menu-item { width: 42px; height: 42px; font-size: 1rem; }
+      
+      .whatsapp-float { bottom: 20px; right: 20px; }
+      .whatsapp-float a { width: 50px; height: 50px; }
+      .whatsapp-float a svg { width: 26px; height: 26px; }
+      
+      .menu-toggle-btn .tooltip,
+      .menu-item .tooltip,
+      .whatsapp-float a .tooltip {
+        display: none;
+      }
+
+      .carousel-slide { padding: 1.5rem 1rem; }
+      .carousel-slide h3 { font-size: 1.4rem; }
+      .carousel-slide .offer-price { font-size: 1.8rem; }
+      .carousel-btn { width: 35px; height: 35px; font-size: 1.2rem; }
+      .carousel-btn.prev { left: 8px; }
+      .carousel-btn.next { right: 8px; }
+    }
+
+    @media (max-width: 480px) {
+      .product-grid { grid-template-columns: 1fr; max-width: 280px; margin-left: auto; margin-right: auto; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      
+      .hero-content h2 { font-size: 1.4rem; }
+      .hero { padding: 1.5rem 1rem; }
+      .hero-logo img { width: 110px; height: 110px; }
+      
+      .btn-whatsapp { font-size: 0.95rem; padding: 0.7rem 1.5rem; min-width: 180px; }
+      
+      .cart-modal-content { padding: 1.5rem; max-width: 95%; }
+
+      .carousel-slide .emoji-big { font-size: 3rem; }
+      .carousel-slide h3 { font-size: 1.2rem; }
+      .carousel-slide .offer-price { font-size: 1.5rem; }
+
+      .personalize-section { padding: 1.5rem 1rem; }
+      .personalize-preview { min-height: 180px; padding: 1rem; }
+      .personalize-preview .preview-bead { width: 20px; height: 20px; }
+    }
+
+    @media (min-width: 769px) {
+      .menu-toggle-btn .tooltip,
+      .menu-item .tooltip,
+      .whatsapp-float a .tooltip {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== CONTENEDOR DE CHISPAS ===== -->
+<div class="sparkle-container" id="sparkleContainer"></div>
+
+<!-- ===== TOAST ===== -->
+<div class="toast" id="toast"></div>
+
+<!-- ===== MODAL CARRITO MEJORADO ===== -->
+<div class="cart-modal" id="cartModal">
+  <div class="cart-modal-content">
+    <div class="cart-modal-header">
+      <h2>🛒 Mi Carrito</h2>
+      <button class="cart-close" onclick="closeCart()">✕</button>
+    </div>
+    <div id="cartItems">
+      <div class="cart-empty">
+        <span class="cart-empty-icon">🛍️</span>
+        Tu carrito está vacío
+      </div>
+    </div>
+    <div class="cart-total" id="cartTotal">Total: $0 ARS</div>
+    <button class="cart-checkout-btn" onclick="checkout()">🌈 Finalizar compra</button>
+  </div>
+</div>
+
+<!-- ===== CONTENIDO PRINCIPAL ===== -->
+<div class="container">
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="header-brand">
+      <img src="https://i.postimg.cc/T51sYVRJ/file-00000000cf5c820e90f53d79c75f961b.jpg" alt="KAM Accesorios">
+      <h1>KAM <span>Accesorios</span></h1>
+    </div>
+    <button class="cart-btn" onclick="openCart()">
+      🛒
+      <span class="cart-text">Carrito</span>
+      <span class="cart-badge" id="cartBadge">0</span>
+    </button>
+  </header>
+
+  <!-- ===== HERO CON LOGO NEÓN ===== -->
+  <section class="hero" id="inicio">
+    <div class="hero-logo">
+      <img src="https://i.postimg.cc/T51sYVRJ/file-00000000cf5c820e90f53d79c75f961b.jpg" alt="KAM Accesorios - Logo">
+    </div>
+    <div class="hero-badge">✨ Brilla con KAM ✨</div>
+    <div class="hero-content">
+      <h2>Accesorios con <span>alma</span> y <span>estilo</span> 💖</h2>
+      <p>Pulseras, collares y llaveros artesanales hechos con amor para vos.</p>
+      <a href="https://wa.me/5491164582208" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        ¡Chatea con nosotras!
+      </a>
+      <span class="whatsapp-number">📱 11 6458-2208</span>
+    </div>
+  </section>
+
+  <!-- ===== CARRUSEL DE OFERTAS ===== -->
+  <h2 class="section-title" id="ofertas">🎉 Ofertas Especiales</h2>
+  <section class="oferta-section">
+    <div class="carousel-container">
+      <div class="carousel-track" id="carouselTrack">
+        <div class="carousel-slide" style="background: linear-gradient(135deg, rgba(255,107,107,0.15), rgba(254,202,87,0.15));">
+          <span class="emoji-big">🌈</span>
+          <h3>¡Llevalas todas!</h3>
+          <div class="offer-price">30% OFF</div>
+          <p class="offer-desc">Comprando 3 pulseras o más, el descuento se aplica automáticamente</p>
+          <span class="offer-tag">🔥 Oferta imperdible</span>
+        </div>
+        <div class="carousel-slide" style="background: linear-gradient(135deg, rgba(72,219,251,0.15), rgba(162,155,254,0.15));">
+          <span class="emoji-big">💝</span>
+          <h3>2x1 en Mostacillas</h3>
+          <div class="offer-price">2x1</div>
+          <p class="offer-desc">Selección de pulseras de mostacillas. ¡La segunda totalmente gratis!</p>
+          <span class="offer-tag">🎁 Promoción especial</span>
+        </div>
+        <div class="carousel-slide" style="background: linear-gradient(135deg, rgba(255,107,107,0.15), rgba(255,107,107,0.15));">
+          <span class="emoji-big">💖</span>
+          <h3>Día de la Mujer</h3>
+          <div class="offer-price">20% OFF</div>
+          <p class="offer-desc">En toda la tienda. ¡Celebrá tu día con estilo KAM!</p>
+          <span class="offer-tag">🌸 Oferta especial</span>
+        </div>
+        <div class="carousel-slide" style="background: linear-gradient(135deg, rgba(254,202,87,0.15), rgba(255,107,107,0.15));">
+          <span class="emoji-big">✨</span>
+          <h3>Primera Compra</h3>
+          <div class="offer-price">15% OFF</div>
+          <p class="offer-desc">Usá el código KAM15 y obtené descuento en tu primera compra</p>
+          <span class="offer-tag">🆕 Nuevos clientes</span>
+        </div>
+        <div class="carousel-slide" style="background: linear-gradient(135deg, rgba(162,155,254,0.15), rgba(72,219,251,0.15));">
+          <span class="emoji-big">🎂</span>
+          <h3>Envio Gratis</h3>
+          <div class="offer-price">🚚 Envío sin cargo</div>
+          <p class="offer-desc">En compras superiores a $5.000 ARS en CABA y GBA</p>
+          <span class="offer-tag">📦 Oferta especial</span>
+        </div>
+      </div>
+      
+      <button class="carousel-btn prev" onclick="moveCarousel(-1)">‹</button>
+      <button class="carousel-btn next" onclick="moveCarousel(1)">›</button>
+      
+      <div class="carousel-dots" id="carouselDots"></div>
+    </div>
+  </section>
+
+  <!-- ===== PERSONALIZA TU PULSERA ===== -->
+  <h2 class="section-title" id="personalizar">🎨 Personaliza tu Pulsera Ideal</h2>
+  <section class="personalize-section">
+    <div class="personalize-grid">
+      <div class="personalize-options">
+        <div>
+          <label>🎨 Elige tu color favorito</label>
+          <div class="color-options" id="colorOptions">
+            <button style="background: #FF6B8A;" data-color="Rosa" class="active" onclick="selectColor(this)"></button>
+            <button style="background: #D68AB5;" data-color="Lila" onclick="selectColor(this)"></button>
+            <button style="background: #4D96FF;" data-color="Azul" onclick="selectColor(this)"></button>
+            <button style="background: #FFD93D;" data-color="Amarillo" onclick="selectColor(this)"></button>
+            <button style="background: #6BCB77;" data-color="Verde" onclick="selectColor(this)"></button>
+            <button style="background: #A29BFE;" data-color="Violeta" onclick="selectColor(this)"></button>
+            <button style="background: #FF6BD6;" data-color="Fucsia" onclick="selectColor(this)"></button>
+            <button style="background: #FFA94D;" data-color="Naranja" onclick="selectColor(this)"></button>
+          </div>
+        </div>
+        
+        <div>
+          <label>📿 Tipo de pulsera</label>
+          <select id="tipoPulsera" onchange="updatePreview()">
+            <option value="Mostacillas">Mostacillas</option>
+            <option value="Cristal">Cristal</option>
+            <option value="Semilla">Semilla</option>
+            <option value="Macramé">Macramé</option>
+          </select>
+        </div>
+        
+        <div>
+          <label>✏️ Mensaje personalizado</label>
+          <input type="text" id="mensajePersonalizado" placeholder="Ej: KAM, Amor, Fuerza..." oninput="updatePreview()">
+        </div>
+        
+        <button class="btn-personalize-add" onclick="addPersonalized()">
+          🌈 Agregar pulsera personalizada
+        </button>
+      </div>
+      
+      <div class="personalize-preview" id="previewContainer">
+        <div style="font-size: 2rem; margin-bottom: 0.5rem;">📿</div>
+        <div class="preview-beads" id="previewBeads">
+          <span class="preview-bead" style="background: #FF6B8A;"></span>
+          <span class="preview-bead" style="background: #D68AB5;"></span>
+          <span class="preview-bead" style="background: #FF6B8A;"></span>
+          <span class="preview-bead" style="background: #D68AB5;"></span>
+          <span class="preview-bead" style="background: #FF6B8A;"></span>
+        </div>
+        <div class="preview-name" id="previewName">Pulsera Rosa de Mostacillas</div>
+        <div class="preview-message" id="previewMessage">💝 Mensaje personalizado</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRODUCTOS ===== -->
+  <h2 class="section-title" id="productos">Nuestros Productos</h2>
+  <div class="product-grid">
+    
+    <!-- PULSERAS -->
+    <div class="product-card" data-name="Pulsera Rosa con Carita 🌸" data-price="2500" data-img="https://i.postimg.cc/Tp5BBvtX/ad3f7c10d781db0573b174ad7ed936ea.jpg">
+      <img src="https://i.postimg.cc/Tp5BBvtX/ad3f7c10d781db0573b174ad7ed936ea.jpg" alt="Pulsera Rosa con Carita">
+      <span class="badge-category">Pulsera</span>
+      <h3>Pulsera Rosa con Carita 🌸</h3>
+      <span class="price">$2.500 ARS</span>
+      <p class="description">Diseño único con carita y encanto especial</p>
+      <button class="btn-add-cart" onclick="addToCart(this)">🌈 Agregar</button>
+    </div>
+
+    <div class="product-card" data-name="Pulsera Mostacillas Violeta 💜" data-price="2000" data-img="https://i.postimg.cc/KRQgXCjL/70cc6b85e3eb0fff64659ba18cdb5f94.jpg">
+      <img src="https://i.postimg.cc/KRQgXCjL/70cc6b85e3eb0fff64659ba18cdb5f94.jpg" alt="Pulsera Mostacillas Violeta">
+      <span class="badge-category">Pulsera</span>
+      <h3>Pulsera Mostacillas Violeta 💜</h3>
+      <span class="price">$2.000 ARS</span>
+      <p class="description">Colores vibrantes con un toque de amor</p>
+      <button class="btn-add-cart" onclick="addToCart(this)">🌈 Agregar</button>
+    </div>
+
+    <div class="product-card" data-name="Pulsera Mostacillas Arcoíris 🌈" data-price="3500" data-img="https://i.postimg.cc/cgHXGfMr/749a690938917a81289eae1ffb4ea34f.jpg">
+      <img src="https://i.postimg.cc/cgHXGfMr/749a690938917a81289eae1ffb4ea34f.jpg" alt="Pulsera Mostacillas Arcoíris">
+      <span class="badge-category">Pulsera</span>
+      <h3>Pulsera Mostacillas Arcoíris 🌈</h3>
+      <span class="price">$3.500 ARS</span>
+      <p class="description">Colores vibrantes para llenar de alegría tu día</p>
+      <button class="btn-add-cart" onclick="addToCart(this)">🌈 Agregar</button>
+    </div>
+
+    <!-- COLLARES -->
+    <div class="product-card" data-name="Collar Mostacillas Rosa 💗" data-price="4500" data-img="https://i.postimg.cc/gnKtCc3S/ca9ced512783d1225f2be433b0ced5c1.jpg">
+      <img src="https://i.postimg.cc/gnKtCc3S/ca9ced512783d1225f2be433b0ced5c1.jpg" alt="Collar Mostacillas Rosa">
+      <span class="badge-category">Collar</span>
+      <h3>Collar Mostacillas Rosa 💗</h3>
+      <span class="price">$4.500 ARS</span>
+      <p class="description">Collar delicado con mostacillas rosadas</p>
+      <button class="btn-add-cart" onclick="addToCart(this)">🌈 Agregar</button>
+    </div>
+
+    <!-- LLAVEROS -->
+    <div class="product-card" data-name="Llavero Mochila Arcoíris 🌈" data-price="1800" data-img="https://i.postimg.cc/Tp5BBvtX/ad3f7c10d781db0573b174ad7ed936ea.jpg">
+      <img src="https://i.postimg.cc/Tp5BBvtX/ad3f7c10d781db0573b174ad7ed936ea.jpg" alt="Llavero Mochila Arcoíris">
+      <span class="badge-category">Llavero</span>
+      <h3>Llavero Mochila Arcoíris 🌈</h3>
+      <span class="price">$1.800 ARS</span>
+      <p class="description">Perfecto para decorar tu mochila o bolso</p>
+      <button class="btn-add-cart" onclick="addToCart(this)">🌈 Agregar</button>
+    </div>
+
+    <div class="product-card" data-name="Llavero Celular Flores 🌸" data-price="1500" data-img="https://i.postimg.cc/KRQgXCjL/70cc6b85e3eb0fff64659ba18cdb5f94.jpg">
+      <img src="https://i.postimg.cc/KRQgXCjL/70cc6b85e3eb0fff64659ba18cdb5f94.jpg" alt="Llavero Celular Flores">
+      <span class="badge-category">Llavero</span>
+      <h3>Llavero Celular Flores 🌸</h3>
+      <span class="price">$1.500 ARS</span>
+      <p class="description">Adorno perfecto para tu celular</p>
+      <button class="btn-add-cart" onclick="addToCart(this)">🌈 Agregar</button>
+    </div>
+  </div>
+
+  <!-- ===== GALERÍA ===== -->
+  <h2 class="section-title" id="galeria">✨ Galería de Mostacillas</h2>
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <img src="https://i.postimg.cc/Tp5BBvtX/ad3f7c10d781db0573b174ad7ed936ea.jpg" alt="Mostacillas 1">
+    </div>
+    <div class="gallery-item">
+      <img src="https://i.postimg.cc/KRQgXCjL/70cc6b85e3eb0fff64659ba18cdb5f94.jpg" alt="Mostacillas 2">
+    </div>
+    <div class="gallery-item">
+      <img src="https://i.postimg.cc/gnKtCc3S/ca9ced512783d1225f2be433b0ced5c1.jpg" alt="Mostacillas 3">
+    </div>
+    <div class="gallery-item">
+      <img src="https://i.postimg.cc/cgHXGfMr/749a690938917a81289eae1ffb4ea34f.jpg" alt="Mostacillas 4">
+    </div>
+  </div>
+
+  <!-- ===== SOBRE NOSOTROS ===== -->
+  <section class="about-section" id="nosotros">
+    <h2>Sobre KAM Accesorios</h2>
+    <p>✨ Somos un emprendimiento de diseño artesanal con esencia femenina. Cada pulsera, collar y llavero está creado con materiales seleccionados y mucho amor. Creemos en la belleza de lo hecho a mano y en la energía que transmiten los colores. KAM nace para acompañarte con estilo y delicadeza.</p>
+  </section>
+
+  <!-- ===== CONTACTO ===== -->
+  <section class="contact-section" id="contacto">
+    <h2>📲 Contacto</h2>
+    <p>¿Tenés alguna consulta? Escribinos por WhatsApp, te respondemos con cariño.</p>
+    <a href="https://wa.me/5491164582208" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="width:24px;height:24px;">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+      </svg>
+      Enviar mensaje
+    </a>
+    <span class="whatsapp-number" style="margin-top:0.8rem;">📞 11 6458-2208</span>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer" id="footer">
+    <div class="footer-logo">
+      <img src="https://i.postimg.cc/T51sYVRJ/file-00000000cf5c820e90f53d79c75f961b.jpg" alt="KAM Accesorios">
+    </div>
+    <p>✨ KAM Accesorios · <span>hecho con amor</span> · Buenos Aires, Argentina</p>
+    <p style="font-size:0.8rem;">© 2026 · Accesorios que cuentan historias</p>
+  </footer>
+</div>
+
+<!-- ===== MENÚ FLOTANTE ===== -->
+<div class="floating-menu">
+  <button class="menu-toggle-btn" onclick="toggleMenu()" aria-label="Menú">
+    ☰
+    <span class="tooltip">Menú</span>
+  </button>
+  <div class="menu-items" id="menuItems">
+    <a href="#inicio" class="menu-item" onclick="closeMenu()">
+      🏠
+      <span class="tooltip">Inicio</span>
+    </a>
+    <a href="#ofertas" class="menu-item" onclick="closeMenu()">
+      🎉
+      <span class="tooltip">Ofertas</span>
+    </a>
+    <a href="#personalizar" class="menu-item" onclick="closeMenu()">
+      🎨
+      <span class="tooltip">Personalizar</span>
+    </a>
+    <a href="#productos" class="menu-item" onclick="closeMenu()">
+      💎
+      <span class="tooltip">Productos</span>
+    </a>
+    <a href="#galeria" class="menu-item" onclick="closeMenu()">
+      📸
+      <span class="tooltip">Galería</span>
+    </a>
+    <a href="#nosotros" class="menu-item" onclick="closeMenu()">
+      💖
+      <span class="tooltip">Nosotros</span>
+    </a>
+    <a href="#contacto" class="menu-item" onclick="closeMenu()">
+      📱
+      <span class="tooltip">Contacto</span>
+    </a>
+  </div>
+</div>
+
+<!-- ===== WHATSAPP FLOTANTE ===== -->
+<div class="whatsapp-float" id="whatsappFloat">
+  <a href="https://wa.me/5491164582208" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+    <span class="tooltip">WhatsApp</span>
+  </a>
+</div>
+
+<script>
+  // ===== CARRITO =====
+  let cart = [];
+  const badge = document.getElementById('cartBadge');
+  const cartModal = document.getElementById('cartModal');
+  const cartItems = document.getElementById('cartItems');
+  const cartTotal = document.getElementById('cartTotal');
+
+  function loadCart() {
+    const saved = localStorage.getItem('kamCart');
+    if (saved) {
+      try {
+        cart = JSON.parse(saved);
+        updateBadge();
+      } catch (e) {
+        cart = [];
+      }
+    }
+  }
+
+  function saveCart() {
+    localStorage.setItem('kamCart', JSON.stringify(cart));
+  }
+
+  function updateBadge() {
+    badge.textContent = cart.length;
+  }
+
+  function openCart() {
+    cartModal.classList.add('active');
+    renderCart();
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeCart() {
+    cartModal.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  cartModal.addEventListener('click', function(e) {
+    if (e.target === cartModal) closeCart();
+  });
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      closeCart();
+      closeMenu();
+    }
+  });
+
+  function renderCart() {
+    if (cart.length === 0) {
+      cartItems.innerHTML = `
+        <div class="cart-empty">
+          <span class="cart-empty-icon">🛍️</span>
+          Tu carrito está vacío
+        </div>
+      `;
+      cartTotal.textContent = 'Total: $0 ARS';
+      return;
+    }
+    let html = '';
+    let total = 0;
+    cart.forEach((item, index) => {
+      total += item.price;
+      const imgSrc = item.img || 'https://i.postimg.cc/T51sYVRJ/file-00000000cf5c820e90f53d79c75f961b.jpg';
+      html += `
+        <div class="cart-item">
+          <img src="${imgSrc}" alt="${item.name}" class="cart-item-img">
+          <div class="cart-item-info">
+            <span class="cart-item-name">${item.name}</span>
+            <span class="cart-item-price">$${item.price.toLocaleString()} ARS</span>
+          </div>
+          <button class="cart-item-remove" onclick="removeFromCart(${index})">✕</button>
+        </div>
+      `;
+    });
+    cartItems.innerHTML = html;
+    cartTotal.textContent = `Total: $${total.toLocaleString()} ARS`;
+  }
+
+  function addToCart(btn) {
+    const card = btn.closest('.product-card');
+    const name = card.dataset.name;
+    const price = parseInt(card.dataset.price);
+    const img = card.dataset.img || 'https://i.postimg.cc/T51sYVRJ/file-00000000cf5c820e90f53d79c75f961b.jpg';
+    
+    cart.push({ name, price, img });
+    saveCart();
+    renderCart();
+    updateBadge();
+    
+    badge.style.transform = 'scale(1.8)';
+    setTimeout(() => { badge.style.transform = 'scale(1)'; }, 400);
+
+    const rect = btn.getBoundingClientRect();
+    createSparkles(rect.left + rect.width/2, rect.top + rect.height/2);
+    setTimeout(() => createSparkles(window.innerWidth/2, window.innerHeight/2), 200);
+
+    showToast(`🌈 ¡${name} agregada!`);
+
+    const originalText = btn.textContent;
+    btn.textContent = '✅ ¡Listo!';
+    btn.style.background = 'linear-gradient(135deg, #6BCB77, #4CAF50, #FFD93D)';
+    btn.style.backgroundSize = '300% 300%';
+    btn.style.animation = 'rainbowMove 2s ease infinite';
+    setTimeout(() => {
+      btn.textContent = originalText;
+      btn.style.background = 'linear-gradient(135deg, #ff6b6b, #feca57, #48dbfb, #a29bfe)';
+      btn.style.backgroundSize = '300% 300%';
+      btn.style.animation = 'rainbowMove 4s ease infinite';
+    }, 1200);
+  }
+
+  function removeFromCart(index) {
+    cart.splice(index, 1);
+    saveCart();
+    renderCart();
+    updateBadge();
+    showToast('🗑️ Producto eliminado');
+  }
+
+  function checkout() {
+    if (cart.length === 0) {
+      showToast('🛍️ Agregá productos primero');
+      return;
+    }
+    
+    const total = cart.reduce((sum, item) => sum + item.price, 0);
+    const productList = cart.map(item => `- ${item.name} ($${item.price.toLocaleString()})`).join('%0A');
+    const message = `🌟 *Nuevo pedido KAM Accesorios* %0A%0A📦 *Productos:*%0A${productList}%0A%0A💰 *Total: $${total.toLocaleString()} ARS*%0A%0A👋 ¡Gracias por tu compra!`;
+    
+    window.open(`https://wa.me/5491164582208?text=${message}`, '_blank');
+    
+    showToast(`🎉 ¡Pedido enviado! Total: $${total.toLocaleString()} ARS`);
+    createSparkles(window.innerWidth/2, window.innerHeight/2);
+    setTimeout(() => createSparkles(window.innerWidth/2-100, window.innerHeight/2-100), 300);
+    setTimeout(() => createSparkles(window.innerWidth/2+100, window.innerHeight/2-100), 600);
+    
+    cart = [];
+    saveCart();
+    renderCart();
+    updateBadge();
+    closeCart();
+  }
+
+  // ===== PERSONALIZAR PULSERA =====
+  let selectedColor = 'Rosa';
+
+  function selectColor(btn) {
+    document.querySelectorAll('.color-options button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    selectedColor = btn.dataset.color;
+    updatePreview();
+  }
+
+  function updatePreview() {
+    const tipo = document.getElementById('tipoPulsera').value;
+    const mensaje = document.getElementById('mensajePersonalizado').value || '💝 Mensaje personalizado';
+    const previewName = document.getElementById('previewName');
+    const previewMessage = document.getElementById('previewMessage');
+    const previewBeads = document.getElementById('previewBeads');
+    
+    previewName.textContent = `Pulsera ${selectedColor} de ${tipo}`;
+    previewMessage.textContent = mensaje;
+    
+    // Actualizar cuentas de colores
+    const colors = {
+      'Rosa': '#FF6B8A',
+      'Lila': '#D68AB5',
+      'Azul': '#4D96FF',
+      'Amarillo': '#FFD93D',
+      'Verde': '#6BCB77',
+      'Violeta': '#A29BFE',
+      'Fucsia': '#FF6BD6',
+      'Naranja': '#FFA94D'
+    };
+    
+    const mainColor = colors[selectedColor] || '#FF6B8A';
+    const beads = previewBeads.querySelectorAll('.preview-bead');
+    beads.forEach((bead, i) => {
+      if (i % 2 === 0) {
+        bead.style.background = mainColor;
+      } else {
+        // Color secundario
+        const secondaryColors = ['#FFB3C6', '#D68AB5', '#FFD93D', '#A29BFE'];
+        bead.style.background = secondaryColors[i % secondaryColors.length];
+      }
+    });
+  }
+
+  function addPersonalized() {
+    const tipo = document.getElementById('tipoPulsera').value;
+    const mensaje = document.getElementById('mensajePersonalizado').value || 'Personalizada';
+    const name = `Pulsera Personalizada ${selectedColor} ${tipo} ✨`;
+    const price = 3000;
+    const img = 'https://i.postimg.cc/T51sYVRJ/file-00000000cf5c820e90f53d79c75f961b.jpg';
+    
+    cart.push({ name, price, img });
+    saveCart();
+    renderCart();
+    updateBadge();
+    
+    badge.style.transform = 'scale(1.8)';
+    setTimeout(() => { badge.style.transform = 'scale(1)'; }, 400);
+    
+    createSparkles(window.innerWidth/2, window.innerHeight/2);
+    showToast(`🌈 ¡Pulsera personalizada agregada!`);
+  }
+
+  // ===== CARRUSEL =====
+  let currentSlide = 0;
+  const totalSlides = 5;
+
+  function initCarousel() {
+    const dots = document.getElementById('carouselDots');
+    for (let i = 0; i < totalSlides; i++) {
+      const dot = document.createElement('button');
+      dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+      dot.onclick = () => goToSlide(i);
+      dots.appendChild(dot);
+    }
+  }
+
+  function moveCarousel(direction) {
+    currentSlide = (currentSlide + direction + totalSlides) % totalSlides;
+    updateCarousel();
+  }
+
+  function goToSlide(index) {
+    currentSlide = index;
+    updateCarousel();
+  }
+
+  function updateCarousel() {
+    const track = document.getElementById('carouselTrack');
+    track.style.transform = `translateX(-${currentSlide * 100}%)`;
+    
+    const dots = document.querySelectorAll('.carousel-dot');
+    dots.forEach((dot, i) => {
+      dot.classList.toggle('active', i === currentSlide);
+    });
+  }
+
+  let carouselInterval;
+
+  function startCarousel() {
+    carouselInterval = setInterval(() => {
+      moveCarousel(1);
+    }, 5000);
+  }
+
+  function stopCarousel() {
+    clearInterval(carouselInterval);
+  }
+
+  document.querySelector('.carousel-container').addEventListener('mouseenter', stopCarousel);
+  document.querySelector('.carousel-container').addEventListener('mouseleave', startCarousel);
+
+  // ===== MENÚ FLOTANTE =====
+  function toggleMenu() {
+    document.getElementById('menuItems').classList.toggle('active');
+  }
+
+  function closeMenu() {
+    document.getElementById('menuItems').classList.remove('active');
+  }
+
+  document.addEventListener('click', function(e) {
+    const menu = document.getElementById('menuItems');
+    const toggle = document.querySelector('.menu-toggle-btn');
+    if (menu.classList.contains('active') && !menu.contains(e.target) && !toggle.contains(e.target)) {
+      closeMenu();
+    }
+  });
+
+  // ===== CHISPAS =====
+  function createSparkles(x, y) {
+    const container = document.getElementById('sparkleContainer');
+    const colors = ['#FF6B8A', '#FFB3C6', '#D68AB5', '#FFD93D', '#6BCB77', '#4D96FF', '#FF6BD6', '#FFA94D', '#FECA57', '#48DBFB', '#A29BFE', '#FF85A1', '#FFD700'];
+    const count = 30;
+    for (let i = 0; i < count; i++) {
+      const sparkle = document.createElement('div');
+      sparkle.className = 'sparkle';
+      const angle = Math.random() * 2 * Math.PI;
+      const distance = 40 + Math.random() * 130;
+      sparkle.style.setProperty('--tx', Math.cos(angle) * distance + 'px');
+      sparkle.style.setProperty('--ty', Math.sin(angle) * distance + 'px');
+      sparkle.style.left = (x + (Math.random() - 0.5) * 10) + 'px';
+      sparkle.style.top = (y + (Math.random() - 0.5) * 10) + 'px';
+      sparkle.style.background = colors[Math.floor(Math.random() * colors.length)];
+      sparkle.style.width = (5 + Math.random() * 14) + 'px';
+      sparkle.style.height = sparkle.style.width;
+      sparkle.style.borderRadius = Math.random() > 0.5 ? '50%' : '3px';
+      sparkle.style.boxShadow = '0 0 15px rgba(255,255,255,0.5)';
+      container.appendChild(sparkle);
+      setTimeout(() => sparkle.remove(), 900);
+    }
+  }
+
+  // ===== TOAST =====
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toast._timeout);
+    toast._timeout = setTimeout(() => {
+      toast.classList.remove('show');
+    }, 2500);
+  }
+
+  // ===== WHATSAPP FLOATING HIDE ON FOOTER =====
+  const whatsappFloat = document.getElementById('whatsappFloat');
+  const footer = document.getElementById('footer');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        whatsappFloat.classList.add('hidden');
+      } else {
+        whatsappFloat.classList.remove('hidden');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  observer.observe(footer);
+
+  // ===== INICIALIZACIÓN =====
+  window.addEventListener('load', () => {
+    loadCart();
+    updateBadge();
+    initCarousel();
+    startCarousel();
+    updatePreview();
+    
+    setTimeout(() => {
+      createSparkles(window.innerWidth/2, window.innerHeight/2);
+      showToast('👑 ¡Bienvenida a KAM Accesorios!');
+    }, 500);
+  });
+
+  console.log('✨ KAM Accesorios · Elegancia femenina');
+  console.log('💖 Hecho con amor para vos');
+  console.log('📱 WhatsApp: 11 6458-2208');
+</script>
+
+</body>
+</html>
